@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: moccasin;
+    }
+    header {
+      background-color: #0077cc;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .course-list, .course-detail {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    .course {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .course:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    .completed {
+      background-color: #4caf50 !important;
+    }
+    .back-btn {
+      background-color: #555;
+      margin-bottom: 1rem;
+    }
+    .back-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Mini E-Learning Platform</header>
+
+  <div class="container">
+
+    <!-- Course List Section -->
+    <div id="courseList" class="course-list active">
+      <h2>Available Courses</h2>
+      <div id="coursesContainer"></div>
+    </div>
+
+    <!-- Course Detail Section -->
+    <div id="courseDetail" class="course-detail">
+      <button class="back-btn" onclick="goBack()">← Back to Courses</button>
+      <h2 id="courseTitle"></h2>
+      <p id="courseDescription"></p>
+      <ul id="lessonList"></ul>
+      <button id="completeBtn" onclick="markCompleted()">Mark as Completed</button>
+    </div>
+
+  </div>
+
+  <script>
+    const courses = [
+      {
+        id: 1,
+        title: "HTML Basics",
+        description: "Learn the structure of web pages using HTML.",
+        lessons: ["Introduction to HTML", "Elements & Tags", "Links & Images"],
+        completed: false
+      },
+      {
+        id: 2,
+        title: "CSS Fundamentals",
+        description: "Style your web pages and make them look beautiful.",
+        lessons: ["Selectors & Properties", "Colors & Fonts", "Layouts & Flexbox"],
+        completed: false
+      },
+      {
+        id: 3,
+        title: "JavaScript Essentials",
+        description: "Add interactivity and dynamic features to your websites.",
+        lessons: ["Variables & Data Types", "Functions & Events", "DOM Manipulation"],
+        completed: false
+      }
+    ];
+
+    const courseList = document.getElementById("courseList");
+    const courseDetail = document.getElementById("courseDetail");
+    const coursesContainer = document.getElementById("coursesContainer");
+    const courseTitle = document.getElementById("courseTitle");
+    const courseDescription = document.getElementById("courseDescription");
+    const lessonList = document.getElementById("lessonList");
+    const completeBtn = document.getElementById("completeBtn");
+
+    // Display list of courses
+    function displayCourses() {
+      coursesContainer.innerHTML = "";
+      courses.forEach(course => {
+        const div = document.createElement("div");
+        div.classList.add("course");
+        div.innerHTML = `
+          <h3>${course.title}</h3>
+          <p>${course.description}</p>
+          <p><strong>Status:</strong> ${course.completed ? "✅ Completed" : "In Progress"}</p>
+        `;
+        div.onclick = () => showCourseDetail(course.id);
+        coursesContainer.appendChild(div);
+      });
+    }
+
+    // Show details of a specific course
+    function showCourseDetail(id) {
+      const course = courses.find(c => c.id === id);
+      courseList.classList.remove("active");
+      courseDetail.classList.add("active");
+      courseTitle.textContent = course.title;
+      courseDescription.textContent = course.description;
+      lessonList.innerHTML = "";
+      course.lessons.forEach(lesson => {
+        const li = document.createElement("li");
+        li.textContent = lesson;
+        lessonList.appendChild(li);
+      });
+      completeBtn.textContent = course.completed ? "Completed" : "Mark as Completed";
+      completeBtn.classList.toggle("completed", course.completed);
+      completeBtn.dataset.courseId = id;
+    }
+
+    // Mark course as completed
+    function markCompleted() {
+      const id = parseInt(completeBtn.dataset.courseId);
+      const course = courses.find(c => c.id === id);
+      course.completed = true;
+      completeBtn.textContent = "Completed";
+      completeBtn.classList.add("completed");
+      displayCourses();
+    }
+
+    // Return to course list
+    function goBack() {
+      courseList.classList.add("active");
+      courseDetail.classList.remove("active");
+    }
+
+    displayCourses();
+  </script>
+
+</body>
+</html>
